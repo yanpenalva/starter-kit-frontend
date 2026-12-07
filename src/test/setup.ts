@@ -29,6 +29,23 @@ function installBrowserShims(): void {
       },
     });
   }
+  // jsdom has no Web Animations API; settle Quasar slide transitions on the next tick.
+  if (!("animate" in Element.prototype)) {
+    Object.defineProperty(Element.prototype, "animate", {
+      configurable: true,
+      value: function (this: Element) {
+        const animation = {
+          effect: { target: this },
+          finished: Promise.resolve(),
+          onfinish: null as (() => void) | null,
+          cancel: (): void => {},
+          reverse: (): void => {},
+        };
+        queueMicrotask(() => animation.onfinish?.());
+        return animation;
+      },
+    });
+  }
 }
 
 installBrowserShims();
