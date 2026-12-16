@@ -48,7 +48,7 @@
     "@vue/tsconfig": "0.9.1",
     "eslint": "10.16.0",
     "eslint-plugin-vue": "10.13.0",
-    "jsdom": "31.1.0",
+    "jsdom": "31.3.0",
     "msw": "3.0.10",
     "orval": "8.52.0",
     "prettier": "3.10.2",
